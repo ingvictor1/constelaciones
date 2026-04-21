@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Especialización en Constelaciones con Figuras</title>
+  <meta name="description" content="Landing page para promocionar cursos de constelaciones con figuras, dirigida a consteladores que desean especializarse." />
+  <style>
+    :root {
+      --bg: #0f1020;
+      --bg-soft: #151735;
+      --card: rgba(255,255,255,.08);
+      --card-strong: rgba(255,255,255,.12);
+      --text: #f4f0ff;
+      --muted: #d8d2e8;
+      --accent: #ffbf69;
+      --accent-2: #c3a6ff;
+      --accent-3: #7de2d1;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(195,166,255,.20), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(125,226,209,.16), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(255,191,105,.12), transparent 24%),
+        linear-gradient(180deg, #0b0c1a 0%, #12142b 48%, #101223 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .orbs::before,
+    .orbs::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: .35;
+      pointer-events: none;
+    }
+    .orbs::before {
+      top: -120px;
+      right: -120px;
+      background: rgba(195,166,255,.35);
+    }
+    .orbs::after {
+      bottom: -160px;
+      left: -120px;
+      background: rgba(125,226,209,.22);
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 10, 23, 0.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent), var(--accent-3));
+      display: grid;
+      place-items: center;
+      color: #1d1735;
+      font-size: 20px;
+      box-shadow: 0 10px 24px rgba(195,166,255,.30);
+    }
+
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-size: .96rem;
+      transition: .25s ease;
+    }
+
+    .menu a:hover { color: white; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #181327;
+      background: linear-gradient(135deg, var(--accent), #ffd9a5);
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(255,191,105,.24);
+      transition: transform .2s ease, box-shadow .2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(255,191,105,.3);
+    }
+
+    .btn.secondary {
+      color: white;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--accent-3);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.7rem);
+      line-height: .98;
+      margin: 18px 0 18px;
+      letter-spacing: -1.6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .point {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .point strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .point span {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .visual-card {
+      position: relative;
+      min-height: 640px;
+      border-radius: 34px;
+      padding: 26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05)),
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,.18), transparent 28%),
+        linear-gradient(135deg, rgba(195,166,255,.22), rgba(125,226,209,.10));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -25% auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,191,105,.18);
+      filter: blur(26px);
+      z-index: -1;
+    }
+
+    .visual-title {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(9,10,23,.35);
+      border: 1px solid rgba(255,255,255,.12);
+      color: white;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .constellation-scene {
+      position: relative;
+      height: 460px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255,255,255,.14), transparent 28%),
+        linear-gradient(180deg, rgba(8,11,24,.35), rgba(8,11,24,.18));
+      border: 1px solid rgba(255,255,255,.10);
+      overflow: hidden;
+    }
+
+    .circle-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 180px;
+      height: 180px;
+      margin: -90px 0 0 -90px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.16);
+      background: radial-gradient(circle, rgba(255,255,255,.10), transparent 65%);
+    }
+
+    .figure {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .figure::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      box-shadow: 0 0 18px rgba(255,255,255,.75);
+      bottom: -22px;
+    }
+
+    .f1 { top: 38px; left: 50%; transform: translateX(-50%); background: rgba(255,191,105,.18); }
+    .f2 { top: 130px; left: 82px; background: rgba(125,226,209,.18); }
+    .f3 { top: 130px; right: 82px; background: rgba(195,166,255,.18); }
+    .f4 { bottom: 112px; left: 130px; background: rgba(255,255,255,.12); }
+    .f5 { bottom: 112px; right: 130px; background: rgba(255,255,255,.12); }
+    .f6 { bottom: 28px; left: 50%; transform: translateX(-50%); background: rgba(255,191,105,.15); }
+
+    .line {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transform-origin: left center;
+      opacity: .8;
+    }
+
+    .l1 { width: 190px; top: 112px; left: calc(50% - 95px); transform: rotate(180deg); }
+    .l2 { width: 180px; top: 152px; left: 155px; transform: rotate(-22deg); }
+    .l3 { width: 180px; top: 152px; right: 155px; transform: rotate(22deg); }
+    .l4 { width: 165px; bottom: 146px; left: 170px; transform: rotate(24deg); }
+    .l5 { width: 165px; bottom: 146px; right: 170px; transform: rotate(-24deg); }
+
+    .mini-note {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(8,10,24,.55);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 14px 16px;
+      border-radius: 18px;
+      width: min(240px, calc(100% - 36px));
+      color: var(--muted);
+      font-size: .93rem;
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .section-head .tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .84rem;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .grid-3,
+    .grid-4,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(195,166,255,.25), rgba(255,191,105,.22));
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .98rem;
+    }
+
+    .modules .card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modules .card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: rgba(255,255,255,.12);
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+    }
+
+    ul.clean li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+    }
+
+    .band {
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .stat span {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .95rem;
+    }
+
+    .testimonial {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
+    }
+
+    .testimonial::before {
+      content: '“';
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      font-size: 4rem;
+      color: rgba(255,255,255,.10);
+      line-height: 1;
+    }
+
+    .cta {
+      padding: 48px 0 72px;
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: 38px 24px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,191,105,.16), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(195,166,255,.18), transparent 28%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .cta-box p {
+      margin: 0 auto 24px;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      padding: 24px 0 44px;
+      color: rgba(244,240,255,.75);
+      font-size: .95rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 18px;
+    }
+
+    .small-note {
+      color: rgba(244,240,255,.65);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .band-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-points,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-card { min-height: auto; }
+      .constellation-scene { height: 420px; }
+      .menu { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 48px; }
+      h1 { letter-spacing: -1px; }
+      .container { width: min(100% - 20px, var(--max)); }
+      .card, .band, .cta-box, .visual-card { padding: 20px; }
+      .constellation-scene { height: 380px; }
+      .figure {
+        width: 68px;
+        height: 68px;
+        font-size: 1.5rem;
+      }
+      .f2 { left: 26px; }
+      .f3 { right: 26px; }
+      .f4 { left: 66px; }
+      .f5 { right: 66px; }
+      .l2, .l3, .l4, .l5 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbs"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="brand-mark">✦</span>
+        <span>Constelaciones con Figuras</span>
+      </a>
+      <nav class="menu">
+        <a href="#propuesta">Propuesta</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn" href="#contacto">Quiero especializarme</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Formación avanzada para consteladores que quieren ir más profundo</div>
+          <h1>Convertí las <span style="color: var(--accent)">figuras</span> en una herramienta de precisión, presencia y transformación.</h1>
+          <p>
+            Esta propuesta está pensada para consteladores que ya recorrieron un camino y sienten que llegó el momento de refinar la mirada, ampliar recursos y trabajar con más claridad, más orden y más fuerza terapéutica.
+            Aquí no venís a repetir teoría: venís a ver mejor, intervenir mejor y acompañar procesos con mayor profundidad.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacto">Reservar mi lugar</a>
+            <a class="btn secondary" href="#propuesta">Ver la propuesta</a>
+          </div>
+          <div class="hero-points">
+            <div class="point">
+              <strong>Más profundidad</strong>
+              <span>Aprendé a leer configuraciones, tensiones y movimientos con mayor sensibilidad sistémica.</span>
+            </div>
+            <div class="point">
+              <strong>Más recursos</strong>
+              <span>Incorporá figuras, lecturas espaciales y secuencias de intervención aplicables a sesiones reales.</span>
+            </div>
+            <div class="point">
+              <strong>Más seguridad</strong>
+              <span>Ganás criterio, presencia y claridad para sostener procesos complejos con serenidad.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-card" aria-hidden="true">
+          <span class="visual-title">Especialización vivencial • mirada sistémica • práctica profunda</span>
+          <div class="constellation-scene">
+            <div class="circle-core"></div>
+            <div class="line l1"></div>
+            <div class="line l2"></div>
+            <div class="line l3"></div>
+            <div class="line l4"></div>
+            <div class="line l5"></div>
+            <div class="figure f1">☼</div>
+            <div class="figure f2">♀</div>
+            <div class="figure f3">♂</div>
+            <div class="figure f4">△</div>
+            <div class="figure f5">○</div>
+            <div class="figure f6">✦</div>
+            <div class="mini-note">
+              Las figuras permiten observar vínculos, jerarquías, distancias, exclusiones y movimientos del sistema con una potencia sutil y reveladora.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="propuesta">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">La propuesta</div>
+          <h2>Una formación para quienes desean pasar de constelar bien… a constelar con verdadera fineza.</h2>
+          <p>
+            Este curso está dirigido a consteladores que buscan especializarse en el trabajo con figuras, fortaleciendo la lectura del campo, la comprensión de los movimientos sistémicos y la capacidad de acompañar con mayor precisión y profundidad.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">🜂</div>
+            <h3>Lectura más fina del sistema</h3>
+            <p>
+              Aprendé a detectar señales sutiles, repeticiones, exclusiones, alianzas invisibles y desequilibrios que muchas veces pasan desapercibidos a simple vista.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🜁</div>
+            <h3>Intervenciones con más criterio</h3>
+            <p>
+              Descubrí cuándo mover, cuándo esperar, cuándo abrir una pregunta y cuándo permitir que el campo muestre por sí mismo el siguiente paso.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🜃</div>
+            <h3>Integración práctica y profesional</h3>
+            <p>
+              Llevá lo aprendido a tus sesiones, talleres o espacios de acompañamiento con una metodología clara, concreta y aplicable desde el primer encuentro.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modulos" class="modules">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Contenido formativo</div>
+          <h2>Un recorrido diseñado para profundizar sin perder humanidad.</h2>
+          <p>
+            Cada módulo abre una capa nueva de comprensión. La meta no es acumular conceptos, sino desarrollar presencia, percepción y maestría en la práctica con figuras.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card" data-step="01">
+            <h3>Fundamentos vivos del trabajo con figuras</h3>
+            <ul class="clean">
+              <li>Qué revelan las figuras más allá de lo visible.</li>
+              <li>Campo, representación y lectura espacial.</li>
+              <li>Diferencias entre intuición, proyección y percepción sistémica.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-step="02">
+            <h3>Lectura de configuraciones y vínculos</h3>
+            <ul class="clean">
+              <li>Distancias, orientaciones y direcciones internas.</li>
+              <li>Orden, desorden y jerarquías alteradas.</li>
+              <li>Patrones repetitivos y posiciones congeladas.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-step="03">
+            <h3>Movimientos e intervención</h3>
+            <ul class="clean">
+              <li>Cuándo mover una figura y cuándo no.</li>
+              <li>Preguntas que abren campo y no fuerzan respuestas.</li>
+              <li>Secuencias simples para ordenar sin invadir.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-step="04">
+            <h3>Aplicación profesional</h3>
+            <ul class="clean">
+              <li>Casos reales y práctica guiada.</li>
+              <li>Ética, encuadre y cuidado del consultante.</li>
+              <li>Cómo incorporar esta herramienta a tu propuesta profesional.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="band">
+          <div class="band-grid">
+            <div>
+              <div class="tag" style="color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .84rem; margin-bottom: 10px;">Lo que vas a lograr</div>
+              <h2 style="margin:0 0 14px; font-size: clamp(2rem, 3vw, 3rem); line-height:1.1; letter-spacing:-1px;">Más que una técnica nueva: una nueva calidad de mirada.</h2>
+              <p style="margin:0; color: var(--muted); line-height:1.8; font-size:1.04rem;">
+                Cuando un constelador se especializa, no solo incorpora herramientas: expande su capacidad de presencia, su nivel de escucha y la profundidad con la que acompaña. Esa es la diferencia que este trayecto busca despertar.
+              </p>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>Claridad</strong>
+                <span>Para leer el sistema con menos confusión y más criterio interno.</span>
+              </div>
+              <div class="stat">
+                <strong>Confianza</strong>
+                <span>Para intervenir con serenidad incluso en procesos sensibles.</span>
+              </div>
+              <div class="stat">
+                <strong>Profundidad</strong>
+                <span>Para acompañar movimientos más verdaderos y menos superficiales.</span>
+              </div>
+              <div class="stat">
+                <strong>Diferenciación</strong>
+                <span>Para elevar tu propuesta profesional y destacarte con una especialización real.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Ideal para vos si…</div>
+          <h2>Sentís que ya no querés solo aprender más, sino trabajar mejor.</h2>
+          <p>
+            Esta formación puede ser el próximo paso natural en tu camino si ya tenés experiencia y deseás enriquecer tu práctica con una herramienta concreta, sensible y profundamente reveladora.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Este curso es para vos si…</h3>
+            <ul class="clean">
+              <li>Ya sos constelador o tenés formación previa en constelaciones.</li>
+              <li>Querés especializarte en el trabajo con figuras.</li>
+              <li>Buscás más profundidad, orden y claridad en tus intervenciones.</li>
+              <li>Deseás sumar un diferencial valioso a tu práctica profesional.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Lo que hace única a esta propuesta</h3>
+            <ul class="clean">
+              <li>Aborda la técnica sin mecanizar el proceso humano.</li>
+              <li>Integra teoría, percepción y práctica guiada.</li>
+              <li>Fortalece criterio, ética y presencia del facilitador.</li>
+              <li>Está pensada para generar transformación real, no solo información.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonios">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Impacto</div>
+          <h2>Cuando la mirada se afina, la práctica cambia.</h2>
+          <p>
+            Estos textos son ejemplos visuales para que luego puedas reemplazarlos por testimonios reales de tus alumnos o colegas especializados.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card testimonial">
+            <h3>“Descubrí una manera más clara de leer el campo.”</h3>
+            <p>
+              Antes sentía que veía partes sueltas. Con el trabajo con figuras empecé a comprender mejor el orden interno del sistema y eso transformó completamente mis sesiones.
+            </p>
+            <p><strong>— Alumna de especialización</strong></p>
+          </article>
+
+          <article class="card testimonial">
+            <h3>“Ahora intervengo con más serenidad y menos apuro.”</h3>
+            <p>
+              La formación me ayudó a confiar más en el proceso, a leer mejor los movimientos y a no forzar soluciones. Fue un salto de madurez profesional.
+            </p>
+            <p><strong>— Consteladora en ejercicio</strong></p>
+          </article>
+
+          <article class="card testimonial">
+            <h3>“Le dio profundidad y valor a mi propuesta.”</h3>
+            <p>
+              Incorporar esta herramienta me permitió enriquecer mis acompañamientos y ofrecer algo más preciso, más cuidado y más transformador.
+            </p>
+            <p><strong>— Facilitadora sistémica</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Tu próximo nivel como constelador puede comenzar hoy.</h2>
+          <p>
+            La especialización no es solo acumular herramientas. Es desarrollar una presencia más lúcida, una escucha más profunda y una práctica que honre con más verdad el movimiento del sistema.
+            Esta página ya está lista para presentar tu propuesta con fuerza, belleza y claridad.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-bottom: 8px;">
+            <a class="btn" href="mailto:ingvictor1@gmail.com?subject=Quiero%20informaci%C3%B3n%20sobre%20la%20especializaci%C3%B3n%20en%20constelaciones%20con%20figuras">Solicitar información</a>
+            <a class="btn secondary" href="https://wa.me/5491166416777?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20especializaci%C3%B3n%20en%20constelaciones%20con%20figuras." target="_blank" rel="noopener noreferrer">Escribirme por WhatsApp</a>
+          </div>
+          <p class="small-note">Personalizá aquí precios, fechas, modalidad, testimonios, videos o botón de inscripción directa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 • Especialización en Constelaciones con Figuras</div>
+      <div class="small-note">Página en HTML lista para editar, publicar o subir a GitHub Pages.</div>
+    </div>
+  </footer>
+</body>
+</html>
